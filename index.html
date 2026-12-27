@@ -105,6 +105,7 @@
         border-radius: 50%;
         background: #fff;
         opacity: var(--opacity);
+        box-shadow: 0 0 6px #ffffff66;
         animation: snowfall var(--duration) linear var(--delay) infinite;
       }
 
@@ -149,6 +150,10 @@
 
       .firework::after {
         transform: rotate(45deg);
+      }
+
+      .celebration-firework {
+        animation: celebration-burst 1.4s ease-out var(--delay) both;
       }
 
       .tree {
@@ -209,6 +214,205 @@
         font-size: 1.25rem;
         text-shadow: 0 0 12px var(--gold);
         transform: translateX(-50%);
+      }
+
+      .snowman {
+        --snowman-scale: 1;
+        position: fixed;
+        z-index: 1;
+        bottom: 1.5rem;
+        left: clamp(1rem, calc((100vw - 68rem) / 2), 8rem);
+        width: 9rem;
+        height: 11rem;
+        pointer-events: none;
+        transform-origin: bottom left;
+        animation: snowman-bounce 3.2s ease-in-out infinite;
+      }
+
+      .snowball {
+        position: absolute;
+        border: 2px solid #ffffffc9;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #fff 5%, #e1efff 75%, #cbd9ed);
+        box-shadow: inset -7px -8px 0 #aebcd733, 0 0 18px #dce8ff33;
+      }
+
+      .snowman-base {
+        bottom: 0;
+        left: 1rem;
+        width: 6.5rem;
+        height: 5.8rem;
+      }
+
+      .snowman-middle {
+        bottom: 4.2rem;
+        left: 1.65rem;
+        width: 5.2rem;
+        height: 4.8rem;
+      }
+
+      .snowman-head {
+        bottom: 7.7rem;
+        left: 2.3rem;
+        width: 4rem;
+        height: 3.7rem;
+      }
+
+      .snowman-hat {
+        position: absolute;
+        z-index: 1;
+        bottom: 10.7rem;
+        left: 3rem;
+        width: 2.7rem;
+        height: 1.2rem;
+        border: 2px solid #ffaaa1;
+        border-radius: 0.4rem 0.4rem 0.1rem 0.1rem;
+        background: #df5960;
+        transform: rotate(-8deg);
+      }
+
+      .snowman-hat::before {
+        position: absolute;
+        right: -0.3rem;
+        bottom: -0.25rem;
+        left: -0.3rem;
+        height: 0.35rem;
+        border-radius: 1rem;
+        background: #fff8e9;
+        content: "";
+      }
+
+      .snowman-face {
+        position: absolute;
+        top: 0.95rem;
+        left: 0.9rem;
+        display: flex;
+        gap: 0.8rem;
+      }
+
+      .snowman-eye {
+        width: 0.33rem;
+        height: 0.42rem;
+        border-radius: 50%;
+        background: #26314b;
+        transform-origin: center;
+        animation: snowman-blink 4.8s ease-in-out infinite;
+      }
+
+      .snowman-eye:nth-child(2) {
+        animation-delay: 0.08s;
+      }
+
+      .snowman-nose {
+        position: absolute;
+        top: 1.55rem;
+        left: 1.65rem;
+        width: 0;
+        height: 0;
+        border-top: 0.24rem solid transparent;
+        border-bottom: 0.24rem solid transparent;
+        border-left: 1rem solid #f28a48;
+        filter: drop-shadow(0 1px 1px #b75a33);
+      }
+
+      .snowman-smile {
+        position: absolute;
+        top: 2.1rem;
+        left: 1.45rem;
+        width: 0.8rem;
+        height: 0.35rem;
+        border-bottom: 2px solid #46506a;
+        border-radius: 50%;
+      }
+
+      .snowman-scarf {
+        position: absolute;
+        z-index: 1;
+        bottom: 4.05rem;
+        left: 1.5rem;
+        width: 5.5rem;
+        height: 0.65rem;
+        border: 1px solid #ffb16d;
+        border-radius: 0.5rem;
+        background: #e55760;
+        transform: rotate(-4deg);
+      }
+
+      .snowman-scarf::after {
+        position: absolute;
+        top: 0.25rem;
+        right: 0.65rem;
+        width: 0.7rem;
+        height: 1.35rem;
+        border: 1px solid #ffb16d;
+        border-top: 0;
+        border-radius: 0 0 0.3rem 0.3rem;
+        background: #e55760;
+        content: "";
+        transform: rotate(-8deg);
+        transform-origin: top;
+      }
+
+      .snowman-buttons {
+        position: absolute;
+        z-index: 1;
+        top: 1.8rem;
+        left: 2.35rem;
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .snowman-buttons i {
+        width: 0.38rem;
+        height: 0.38rem;
+        border-radius: 50%;
+        background: #39445f;
+        box-shadow: 0 0 0 2px #ffffff88;
+      }
+
+      .snowman-arm {
+        position: absolute;
+        z-index: -1;
+        width: 0.28rem;
+        height: 3.4rem;
+        border-radius: 1rem;
+        background: #79543d;
+        transform-origin: center bottom;
+      }
+
+      .snowman-arm::before,
+      .snowman-arm::after {
+        position: absolute;
+        width: 0.2rem;
+        height: 1.25rem;
+        border-radius: 1rem;
+        background: #79543d;
+        content: "";
+        transform-origin: bottom center;
+      }
+
+      .snowman-arm::before {
+        top: 0.35rem;
+        left: 0.06rem;
+        transform: rotate(38deg);
+      }
+
+      .snowman-arm::after {
+        top: 0.7rem;
+        left: 0.05rem;
+        transform: rotate(-42deg);
+      }
+
+      .snowman-arm-left {
+        top: 5.15rem;
+        left: 0.2rem;
+        transform: rotate(48deg);
+      }
+
+      .snowman-arm-wave {
+        top: 4.9rem;
+        left: 7.1rem;
+        animation: snowman-wave 1.6s ease-in-out infinite alternate;
       }
 
       main {
@@ -360,6 +564,53 @@
         }
       }
 
+      @keyframes celebration-burst {
+        0% {
+          opacity: 0;
+          transform: scale(0.15);
+        }
+        18% {
+          opacity: 1;
+          transform: scale(0.75);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.25);
+        }
+      }
+
+      @keyframes snowman-bounce {
+        0%,
+        100% {
+          transform: translateY(0) scale(var(--snowman-scale));
+        }
+        50% {
+          transform: translateY(-5px) scale(var(--snowman-scale));
+        }
+      }
+
+      @keyframes snowman-wave {
+        from {
+          transform: rotate(-48deg);
+        }
+        to {
+          transform: rotate(-24deg);
+        }
+      }
+
+      @keyframes snowman-blink {
+        0%,
+        45%,
+        48%,
+        100% {
+          transform: scaleY(1);
+        }
+        46%,
+        47% {
+          transform: scaleY(0.08);
+        }
+      }
+
       @media (max-width: 540px) {
         body {
           padding-top: 4.5rem;
@@ -379,6 +630,64 @@
 
         .firework {
           transform: scale(0.78);
+        }
+      }
+
+      @media (max-width: 860px) {
+        .snowman {
+          --snowman-scale: 0.62;
+          bottom: 0.6rem;
+          left: 0.5rem;
+        }
+      }
+
+      @media (max-height: 700px) and (max-width: 860px) {
+        .snowman {
+          --snowman-scale: 0.35;
+          bottom: 0.3rem;
+        }
+
+        .tree {
+          transform: scale(0.55);
+          transform-origin: bottom right;
+        }
+      }
+
+      @media (max-height: 600px) and (max-width: 540px) {
+        body {
+          padding-top: 2.5rem;
+          padding-bottom: 0.5rem;
+        }
+
+        .snowman {
+          --snowman-scale: 0.24;
+        }
+
+        .subtitle {
+          margin: 0.45rem 0 0.8rem;
+        }
+
+        .fact-card {
+          padding: 1.1rem;
+        }
+
+        .card-icon {
+          width: 3rem;
+          height: 3rem;
+          margin-bottom: 0.75rem;
+        }
+
+        .fact {
+          font-size: 1rem;
+          line-height: 1.4;
+        }
+
+        .new-fact {
+          margin-top: 1.1rem;
+        }
+
+        .hint {
+          margin-top: 0.7rem;
         }
       }
 
@@ -411,19 +720,6 @@
       <i class="firework" style="--x: 15%; --y: 24%; --burst: #ffd166; --delay: 0s"></i>
       <i class="firework" style="--x: 82%; --y: 20%; --burst: #ff7770; --delay: 1.9s"></i>
       <i class="firework" style="--x: 72%; --y: 42%; --burst: #83e6ba; --delay: 3.1s"></i>
-      <i class="snow" style="--x: 4%; --size: 3px; --opacity: .65; --duration: 9s; --delay: -2s"></i>
-      <i class="snow" style="--x: 11%; --size: 5px; --opacity: .8; --duration: 13s; --delay: -8s"></i>
-      <i class="snow" style="--x: 19%; --size: 2px; --opacity: .55; --duration: 10s; --delay: -4s"></i>
-      <i class="snow" style="--x: 26%; --size: 4px; --opacity: .75; --duration: 15s; --delay: -11s"></i>
-      <i class="snow" style="--x: 34%; --size: 3px; --opacity: .7; --duration: 11s; --delay: -6s"></i>
-      <i class="snow" style="--x: 42%; --size: 5px; --opacity: .6; --duration: 14s; --delay: -1s"></i>
-      <i class="snow" style="--x: 50%; --size: 2px; --opacity: .8; --duration: 12s; --delay: -9s"></i>
-      <i class="snow" style="--x: 58%; --size: 4px; --opacity: .65; --duration: 10s; --delay: -5s"></i>
-      <i class="snow" style="--x: 66%; --size: 3px; --opacity: .75; --duration: 16s; --delay: -13s"></i>
-      <i class="snow" style="--x: 74%; --size: 5px; --opacity: .55; --duration: 12s; --delay: -3s"></i>
-      <i class="snow" style="--x: 82%; --size: 2px; --opacity: .8; --duration: 14s; --delay: -10s"></i>
-      <i class="snow" style="--x: 90%; --size: 4px; --opacity: .7; --duration: 11s; --delay: -7s"></i>
-      <i class="snow" style="--x: 97%; --size: 3px; --opacity: .6; --duration: 15s; --delay: -12s"></i>
     </div>
 
     <div class="tree" aria-hidden="true">
@@ -432,6 +728,22 @@
       <span class="tier"></span>
       <span class="tier"></span>
       <span class="trunk"></span>
+    </div>
+
+    <div class="snowman" aria-hidden="true">
+      <span class="snowman-arm snowman-arm-left"></span>
+      <span class="snowman-arm snowman-arm-wave"></span>
+      <span class="snowball snowman-base"></span>
+      <span class="snowball snowman-middle">
+        <span class="snowman-scarf"></span>
+        <span class="snowman-buttons"><i></i><i></i><i></i></span>
+      </span>
+      <span class="snowball snowman-head">
+        <span class="snowman-hat"></span>
+        <span class="snowman-face"><i class="snowman-eye"></i><i class="snowman-eye"></i></span>
+        <span class="snowman-nose"></span>
+        <span class="snowman-smile"></span>
+      </span>
     </div>
 
     <main>
@@ -475,12 +787,115 @@
         "A single strand of spaghetti is called a spaghetto.",
         "Dolphins give each other unique whistles, like names.",
         "The heart of a blue whale is about the size of a small car.",
-        "Some cats are allergic to people."
+        "The first computer mouse had a wooden shell.",
+        "Hummingbirds can fly backward.",
+        "Giraffes have seven neck vertebrae, just like humans.",
+        "Adults typically have 206 bones.",
+        "Sharks existed before trees.",
+        "Saturn's average density is lower than water's.",
+        "Earth bulges slightly at the equator.",
+        "A narwhal's tusk is actually a tooth.",
+        "Garden snails can have thousands of tiny teeth.",
+        "Koala fingerprints look remarkably like human fingerprints.",
+        "Oxford University was teaching before the Aztec Empire began.",
+        "Cleopatra lived closer to the Moon landing than to the Great Pyramid's construction.",
+        "Antarctica is the world's largest desert.",
+        "The Pacific is Earth's largest ocean.",
+        "Australia is wider than the Moon.",
+        "Jupiter completes one rotation in about ten hours.",
+        "Mars is home to the solar system's tallest known volcano.",
+        "Neptune's location was predicted mathematically before it was observed.",
+        "The Sun contains over 99% of the solar system's mass.",
+        "The Moon moves about 3.8 centimeters farther from Earth each year.",
+        "Sound cannot travel through the vacuum of space.",
+        "Astronauts can grow a little taller in microgravity.",
+        "A solar day on Mercury lasts longer than its year.",
+        "Uranus rotates almost completely on its side.",
+        "The Milky Way contains hundreds of billions of stars.",
+        "Jupiter's Great Red Spot is a giant storm.",
+        "The International Space Station circles Earth about every 90 minutes.",
+        "Gallium can melt in the warmth of your hand.",
+        "Water expands as it freezes.",
+        "Petrichor is the earthy smell after rain.",
+        "Sound travels faster through water than through air.",
+        "Lightning can strike the same place more than once.",
+        "Young sunflowers turn to follow the Sun across the sky.",
+        "Some bamboo can grow nearly a meter in a day.",
+        "Vanilla comes from an orchid.",
+        "Cinnamon is made from the inner bark of trees.",
+        "Cashews grow outside a fruit called a cashew apple.",
+        "Carrots were grown in purple and yellow varieties before orange ones.",
+        "Apples float because their flesh contains tiny air pockets.",
+        "Popcorn pops when moisture inside a kernel turns to steam.",
+        "Peanuts are legumes, not true nuts.",
+        "Rhubarb leaves contain enough oxalic acid to be unsafe to eat.",
+        "Ripe cranberries can bounce.",
+        "Cucumbers are about 95% water.",
+        "Avocados are botanically berries.",
+        "Pineapples grow on low plants, not trees.",
+        "The word “robot” comes from the Czech word “robota.”",
+        "The hashtag symbol is also called an octothorpe.",
+        "QR codes were invented in Japan to track car parts.",
+        "The first webcam watched a coffee pot at Cambridge University.",
+        "LEGO's name comes from the Danish words for “play well.”",
+        "Bubble wrap was first designed as textured wallpaper.",
+        "The Frisbee name traces back to pie tins tossed by college students.",
+        "The first registered .com domain was symbolics.com.",
+        "A group of porcupines is called a prickle.",
+        "A group of ferrets is called a business.",
+        "Parrots can mimic many sounds they hear.",
+        "Some sea stars can regrow a lost arm.",
+        "Flamingos get their pink color from pigments in their food.",
+        "Wood frogs can survive being partly frozen in winter.",
+        "Honeybees dance to show nestmates where food is.",
+        "Ants breathe through tiny openings instead of lungs.",
+        "Monarch butterflies can migrate thousands of miles.",
+        "An ostrich's eye is bigger than its brain.",
+        "Common swifts can stay airborne for months.",
+        "Blue whales use low calls to communicate across long distances.",
+        "Some jellyfish can return to an earlier stage of life.",
+        "Crickets hear with organs on their front legs.",
+        "Some snails can sleep through long dry spells.",
+        "Rats make ultrasonic squeaks while playing.",
+        "Male seahorses carry developing young in a pouch.",
+        "Every cheetah has a unique pattern of spots.",
+        "A giraffe's tongue can reach about 45 centimeters long.",
+        "Sloths can take weeks to digest a meal.",
+        "Frogs absorb water through their skin.",
+        "Dolphins can rest one half of their brain at a time.",
+        "A shark's skeleton is made mostly of cartilage."
       ];
 
       const fact = document.querySelector("#fact");
       const button = document.querySelector("#new-fact");
+      const scene = document.querySelector(".scene");
+      const fireworkColors = ["#ffd166", "#ff6b68", "#83e6ba", "#b9a2ff", "#72d9ff"];
+      for (let index = 0; index < 60; index += 1) {
+        const flake = document.createElement("i");
+        const duration = 9 + Math.random() * 12;
+        flake.className = "snow";
+        flake.style.setProperty("--x", `${Math.random() * 100}%`);
+        flake.style.setProperty("--size", `${2 + Math.random() * 4}px`);
+        flake.style.setProperty("--opacity", `${0.3 + Math.random() * 0.55}`);
+        flake.style.setProperty("--duration", `${duration}s`);
+        flake.style.setProperty("--delay", `${-Math.random() * duration}s`);
+        scene.append(flake);
+      }
       let previousIndex = facts.findIndex((item) => item === fact.textContent.trim());
+
+      function launchFireworks() {
+        scene.querySelectorAll(".celebration-firework").forEach((firework) => firework.remove());
+        fireworkColors.forEach((color, index) => {
+          const firework = document.createElement("i");
+          firework.className = "firework celebration-firework";
+          firework.style.setProperty("--x", `${8 + Math.random() * 84}%`);
+          firework.style.setProperty("--y", `${8 + Math.random() * 34}%`);
+          firework.style.setProperty("--burst", color);
+          firework.style.setProperty("--delay", `${index * 70}ms`);
+          firework.addEventListener("animationend", () => firework.remove(), { once: true });
+          scene.append(firework);
+        });
+      }
 
       button.addEventListener("click", () => {
         let nextIndex = Math.floor(Math.random() * facts.length);
@@ -489,6 +904,7 @@
         }
         previousIndex = nextIndex;
         fact.textContent = facts[nextIndex];
+        launchFireworks();
       });
     </script>
   </body>
